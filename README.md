@@ -11,7 +11,7 @@ node build.mjs
 node serve.mjs
 ```
 
-Abre http://127.0.0.1:4321/ . Detén el servidor con Ctrl+C. Al editar, recompila y recarga. `inventario.json` es la fuente: `text` contiene los textos, `blocks` identifica encabezados y botones y `links` los destinos. Si cambias un título o etiqueta actualiza también su referencia en blocks o links. Para capturas repetidas se toma la primera vista ES por URL. `dist.inventory.json` registra las diez rutas originales, títulos, idioma original y corregido, texto, enlaces, controles omitidos y destino; es de auditoría, no publicar.
+Abre http://127.0.0.1:4321/ . Detén el servidor con Ctrl+C. Al editar, recompila y recarga. `inventario.json` es la fuente: `text` contiene los textos, `blocks` identifica encabezados y botones y `links` los destinos. Si cambias un título o etiqueta actualiza también su referencia en blocks o links. `content-overrides.json` conserva ajustes editoriales explícitos: `homeMemberCount` fija la cifra de miembros, y `homeWorkingGroupCount` junto con `homeWorkingGroupLabel` fijan el total y la etiqueta de los grupos de trabajo en portada. Para capturas repetidas se toma la primera vista ES por URL. `dist.inventory.json` registra las diez rutas originales, títulos, idioma original y corregido, texto, enlaces, controles omitidos y destino; es de auditoría, no publicar.
 
 ## Animaciones de desplazamiento
 
@@ -31,7 +31,7 @@ node browser.cjs
 
 Ejecutado en la revisión inicial: compilación, comparación HTML/Markdown con análisis de ambos formatos, enlaces internos y anclas, títulos y descripciones únicos, canónicas, Open Graph, estructura JSON-LD, sitemap, comprobación básica de robots y llms, cabeceras declaradas y modificación temporal de la fuente. Siete pares, 112 enlaces internos. Contraste calculado 18,93:1. Se probó el manejador de respuestas localmente sin conexión de red; no se comprobaron servidores externos.
 
-Pendiente: ejecutar el script Playwright en Chromium a 320, 390, 768 y 1440 px, teclado, foco, movimiento reducido, sin JavaScript y anchos CSS aproximados para zoom al 200 %. El script no sustituye el zoom real de navegador ni una revisión manual. Revisar también en Safari y Chrome al 200 %, lectura con VoiceOver, foco no oculto, espaciado de texto, enlaces y recortes línea a línea. Medir Lighthouse sobre cada ruta local. No se certifica WCAG 2.2 AA.
+Pendiente: Chromium a 320, 390, 768 y 1440 px con teclado, foco, reducción de movimiento y sin JS. El script aproxima el reflujo al 200 % reduciendo el ancho CSS, no sustituye el zoom real. Revisar también en Safari y Chrome al 200 %, lectura con VoiceOver, foco no oculto, espaciado de texto, enlaces y recortes línea a línea. Medir Lighthouse sobre cada ruta local. No se certifica WCAG 2.2 AA.
 
 ## Rutas y límites editoriales
 
