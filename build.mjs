@@ -9,6 +9,19 @@ for(const d of input){
  const path=new URL(d.url).pathname;
  if(!pages.has(path))pages.set(path,d);
 }
+const overrides=JSON.parse(fs.readFileSync('content-overrides.json','utf8'));
+const memberCount=String(overrides.homeMemberCount);
+const workingGroupCount=String(overrides.homeWorkingGroupCount);
+const workingGroupLabel=String(overrides.homeWorkingGroupLabel);
+assert(/^\d+$/.test(memberCount),'homeMemberCount must be numeric');
+assert(/^\d+$/.test(workingGroupCount),'homeWorkingGroupCount must be numeric');
+assert(workingGroupLabel.trim(),'homeWorkingGroupLabel must be nonempty');
+const homeSource=pages.get('/');
+assert(homeSource&&/\n\d+\nMiembros\n/.test(homeSource.text),'Homepage member count not found');
+homeSource.text=homeSource.text.replace(/\n\d+\nMiembros\n/,`\n${memberCount}\nMiembros\n`);
+const localChapters=/\n\d+\nCapítulos Locales\n/;
+assert(localChapters.test(homeSource.text),'Homepage local chapter count not found');
+homeSource.text=homeSource.text.replace(localChapters,`\n${workingGroupCount}\n${workingGroupLabel}\n`);
 const routes=['/','/about','/values','/initiatives','/get-involved','/news','/contact'];
 if(pages.get('/privacy')?.blocks.some(([t])=>t==='h1'))routes.push('/privacy');
 const out=process.env.OUT||'dist';fs.mkdirSync(out,{recursive:true});
