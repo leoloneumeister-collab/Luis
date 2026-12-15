@@ -5,6 +5,7 @@ const pages=new Map(),titles=new Set(),descs=new Set();let count=0;
 const sitemap=load(read('sitemap.xml'),{xml:true});
 const urls=sitemap('loc').toArray().map(n=>sitemap(n).text());
 assert(read('robots.txt').includes('Sitemap: '+root+'/sitemap.xml'));assert(read('robots.txt').includes('Allow: /'));
+const css=read('site.css');assert.match(css,/\.js \.screen>\*\{opacity:0;transition:/);assert.match(css,/prefers-reduced-motion:reduce/);
 for(const f of fs.readdirSync('dist').filter(f=>f.endsWith('.html'))){
  const $=load(read(f)),url=root+'/'+(f==='index.html'?'':f.slice(0,-5)),md=f.replace('.html','.md');
  pages.set(url,$);assert.equal($('html').attr('lang'),'es');assert.equal($('main h1').length,1);assert.equal($('script[type="application/ld+json"]').length,1);assert.equal($('script').length,3);assert.equal($('.skip-link').attr('href'),'#main-content');assert.equal($('#main-content').length,1);assert.equal($('.opening').length,f==='index.html'?1:0);assert($('.screen[data-motion]').length>0);
