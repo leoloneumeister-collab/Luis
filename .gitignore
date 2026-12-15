@@ -1,0 +1,5 @@
+node_modules/
+dist/
+dist.inventory.json
+inventario.json
+.DS_Store
