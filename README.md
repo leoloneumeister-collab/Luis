@@ -1,25 +1,40 @@
-# Luis
+# PDLr · revisión de la versión española
 
-Repositorio de arranque creado y commiteado desde Langdock vía la API de GitHub.
+Generación estática con Node 18+ (recomendado 22), HTML y CSS. No se instala nada para compilar o servir. El HTML raíz histórico de Luis no es la web: sirve exclusivamente `dist/`. No actives Pages en la raíz.
 
-## Contenido
+## Arranque
 
-- `index.html` — página estática autocontenida (sin dependencias, sin build).
+Desde el ZIP descomprimido abre la carpeta del proyecto. En el clon original de Luis, usa `git switch pdlr-redesign` y `git pull --ff-only` y conserva `inventario.json` en la raíz. Una copia nueva necesita ese archivo del ZIP. No está versionado en GitHub. No vuelvas a ejecutar el capturador sobre tu única copia.
 
-## Ver la página
-
-Abre `index.html` en el navegador, o:
-
-```bash
-python3 -m http.server 8000
+```sh
+node build.mjs
+node serve.mjs
 ```
 
-## Publicarla
+Abre http://127.0.0.1:4321/ . Detén el servidor con Ctrl+C. Al editar, recompila y recarga. `inventario.json` es la fuente: `text` contiene los textos, `blocks` identifica encabezados y botones y `links` los destinos. Si cambias un título o etiqueta actualiza también su referencia en blocks o links. Para capturas repetidas se toma la primera vista ES por URL. `dist.inventory.json` registra las diez rutas originales, títulos, idioma original y corregido, texto, enlaces, controles omitidos y destino; es de auditoría, no publicar.
 
-Settings → Pages → Deploy from a branch → `main` / root. Queda en
-`https://leoloneumeister-collab.github.io/Luis/`.
+## Pruebas
 
-## Nota
+```sh
+npm install --no-save --package-lock=false cheerio@1.0.0 marked@15.0.12 playwright@1.56.1
+node test.cjs
+npx playwright install chromium
+# Con el servidor activo en otra terminal:
+node browser.cjs
+```
 
-El repo nace vacío y sin propósito definido. Dime qué debe ser y lo reemplazo:
-una web de verdad, una pequeña herramienta, un proyecto con tests, etc.
+Ejecutado en la revisión inicial: compilación, comparación HTML/Markdown con análisis de ambos formatos, enlaces internos y anclas, títulos y descripciones únicos, canónicas, Open Graph, estructura JSON-LD, sitemap, comprobación básica de robots y llms, cabeceras declaradas y modificación temporal de la fuente. Siete pares, 112 enlaces internos. Contraste calculado 18,93:1. Se probó el manejador de respuestas localmente sin conexión de red; no se comprobaron servidores externos.
+
+Pendiente: Chromium a 320, 390, 768 y 1440 px con teclado, foco, reducción de movimiento y sin JS. El script aproxima el reflujo al 200 % reduciendo el ancho CSS, no sustituye el zoom real. Revisar también en Safari y Chrome al 200 %, lectura con VoiceOver, foco no oculto, espaciado de texto, enlaces y recortes línea a línea. Medir Lighthouse sobre cada ruta local. No se certifica WCAG 2.2 AA.
+
+## Rutas y límites editoriales
+
+Mantener `/`, `/about`, `/values`, `/initiatives`, `/get-involved`, `/news` y `/contact` sin redirecciones. Mantener `#donate`, `#ecology`, `#peace`, `#love`. No redirigir `/privacy` a la portada: falta su texto; integrar la captura ES con h1 y revisar el enlace al recibirlo. `/robots.txt` y `/sitemap.xml` se regeneran porque las capturas solo incluían cabecera y pie. No hay traducciones verificadas: no se genera hreflang ni selector; para añadir idiomas se necesitan exportaciones por idioma y relación de equivalencias recíprocas. `llms.txt` es solo un índice opcional.
+
+No hay envíos ni cobros. Se conservan como texto los rótulos de campos y cantidades, no como formularios. Confirmar antes de publicar privacidad y consentimiento, inicio de sesión, alta, donaciones, RSVP, boletín, envíos, descargas, detalles de iniciativas, propuestas, noticias completas y respuestas de preguntas frecuentes. Faltan destinos o vistas desplegadas. La navegación de voluntariado cruza a iniciativas y al bloque de voluntariado; los enlaces de correo usan direcciones de la captura. El enlace vacío # no se reproduce. Validar editorialmente cifras incompatibles (12 miembros frente a 67 y 33 locales; 2 iniciativas frente a ocho activas), eventos sin año frente a portada sin eventos, y rechazo de donaciones. No corregir cifras sin aprobación.
+
+## Despliegue futuro, solo tras revisión
+
+1. Confirmar reglas privadas con el administrador: incorporar las directivas aplicables a `User-agent: *` en `private-rules.txt` antes de compilar y conservar la configuración de acceso y reglas específicas existentes del servidor. No usar robots como control de acceso.
+2. Compilar desde un directorio limpio, probar y copiar únicamente `dist/` a un entorno de revisión protegido. Raíz de dominio, no subcarpeta. Las canónicas apuntan al dominio original previsto. Configurar rutas sin extensión a sus `.html`, `/` a `index.html` y 301 de `.html` al nombre limpio. En plataformas compatibles incluir `_headers`; en otras replicar cada regla Markdown. No usar fallback de SPA. El servidor local es de desarrollo.
+3. Verificar respuestas reales, p. ej. `curl -I http://127.0.0.1:4321/values.md` debe indicar `text/markdown` y `Link: <https://www.pdlr.es/values>; rel="canonical"`. Comprobar también mapa, robots, 404 y todos los destinos. No sustituir la web original sin autorización y copia de reversión.
