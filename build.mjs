@@ -32,7 +32,7 @@ for(const path of routes){
   {'@type':'WebPage','@id':url+'#page',name:title,url,description,inLanguage:'es',isPartOf:{'@id':base+'/#site'}}]};
  let html=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}"><link rel="alternate" type="text/markdown" href="${markdown}"><link rel="stylesheet" href="/site.css">`;
  for(const [k,v] of Object.entries({title,description,url,type:'website',site_name:'PDLr',locale:'es_ES'}))html+=`<meta property="og:${k}" content="${esc(v)}">`;
- html+=`<script type="application/ld+json">${JSON.stringify(graph).replaceAll('<','\\u003c')}</script></head><body><main>`;
+ html+=`<script type="application/ld+json">${JSON.stringify(graph).replaceAll('<','\\u003c')}</script><script>document.documentElement.classList.add('js')</script></head><body><a class="skip-link" href="#main-content">Saltar al contenido</a>${home?'<div class="opening" aria-hidden="true"></div>':''}<main id="main-content">`;
  let text=`---\ntitle: ${JSON.stringify(title)}\ncanonical: ${url}\nlang: es\n---\n\n`;
  function emit(t,s,href='',id='',cls=''){
   let h=esc(s),m=md(s);
@@ -67,9 +67,11 @@ for(const path of routes){
   const id=tag==='p'?'':anchors.get(s)||'';
   for(const part of s.length>240?s.split(/(?<=\.) (?=[A-ZÁÉÍÓÚ])/):[s])group.push([tag,part,href,id]);
  }
- for(const g of groups){
-  if(!g.length)continue;html+='<div class="screen">';
-  for(const row of g){emit(...row);if(row[1]==='Mantente al día con nuestras actividades, eventos y noticias.')social(socials.slice(0,4))}
+ for(const [screenIndex,g] of groups.entries()){
+  if(!g.length)continue;
+  const motions=['rise','drift','settle','glide','focus'];
+  html+=`<div class="screen" data-motion="${motions[screenIndex%motions.length]}">`;
+  for(const [lineIndex,row] of g.entries()){const before=html.length;emit(...row);html=html.slice(0,before)+html.slice(before).replace('<span>','<span style="--line:'+lineIndex+'">');if(row[1]==='Mantente al día con nuestras actividades, eventos y noticias.')social(socials.slice(0,4))}
   html+='</div>';
  }
  html+='</main><footer><nav>';
@@ -81,7 +83,7 @@ for(const path of routes){
   if(i===foot.length-1){social(socials.slice(-4));if(routes.includes('/privacy'))emit('p','política de privacidad','/privacy')}
   emit('p',s,s.includes('@')?'mailto:'+s:links.get(s)||'');
  }
- write(file+'.html',html+'</footer></body></html>');write(file+'.md',text);
+ html+=`</footer><script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}},{threshold:0.08,rootMargin:'0px 0px -12% 0px'});document.querySelectorAll('.screen').forEach(section=>observer.observe(section))}else{document.querySelectorAll('.screen').forEach(section=>section.classList.add('is-visible'))}</script></body></html>`;write(file+'.html',html);write(file+'.md',text);
  headers.push(`/${file}.md\n  Content-Type: text/markdown; charset=utf-8\n  Link: <${url}>; rel="canonical"`);
 }
 write('_headers',headers.join('\n')+'\n');
