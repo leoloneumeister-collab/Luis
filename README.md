@@ -13,11 +13,18 @@ node serve.mjs
 
 Abre http://127.0.0.1:4321/ . Detén el servidor con Ctrl+C. Al editar, recompila y recarga. `inventario.json` es la fuente: `text` contiene los textos, `blocks` identifica encabezados y botones y `links` los destinos. Si cambias un título o etiqueta actualiza también su referencia en blocks o links. `content-overrides.json` conserva ajustes editoriales explícitos: `homeMemberCount` fija la cifra de miembros, `homeWorkingGroupCount` junto con `homeWorkingGroupLabel` fijan el total y la etiqueta de los grupos de trabajo, y `homeActiveInitiativesCount` fija la cifra de iniciativas activas en portada. Para capturas repetidas se toma la primera vista ES por URL. `dist.inventory.json` registra las diez rutas originales, títulos, idioma original y corregido, texto, enlaces, controles omitidos y destino; es de auditoría, no publicar.
 
-## Animaciones de desplazamiento
+## Lenguaje de movimiento
 
-En la portada, la primera pantalla es negra y vacía, tal como se pidió. El contenido comienza después; el desplazamiento sigue siendo manual y nativo. A medida que cada bloque entra en pantalla, alterna cinco revelados tipográficos discretos (ascenso, deriva lateral, asentamiento, deslizamiento y enfoque), con un pequeño desfase entre líneas. No hay avance automático, captura de rueda ni saltos obligatorios; el efecto ocurre una vez por bloque. Un enlace «Saltar al contenido» aparece con teclado.
+La primera pantalla de la portada es negra y vacía, tal como se pidió. El desplazamiento sigue siendo manual y nativo: no hay avance automático, captura de rueda ni saltos. Cada bloque de texto se revela una vez con uno de cinco gestos, y los de los valores tienen significado propio:
 
-El HTML contiene todo el texto desde la respuesta inicial. Sin JavaScript el contenido sigue en orden, tras la apertura negra. Con `prefers-reduced-motion: reduce`, se muestran los bloques sin transiciones. La apertura vacía puede no resultar obvia para todas las personas; se puede quitar eliminando el `div.opening` del generador y su estilo.
+- **brote** (Ecología): el texto crece desde abajo, como un tallo.
+- **aliento** (Paz): sale de un desenfoque suave y se asienta.
+- **latido** (Amor): aparece con un pequeño rebote.
+- **marea** y **cinta**: se alternan en el resto de bloques; la marea barre de izquierda a derecha y la cinta se despliega desde arriba.
+
+Otras capas, todas ligeras y sin dependencias: las líneas de un bloque se separan en profundidad al desplazarse (`--sp`, `translate`); una luz cálida sigue al puntero y las tiras de texto cercanas se tiñen con el color del valor (verde, azul, rosa; solo con ratón); las tres cifras de la portada cuentan desde cero al aparecer; el título respira con lentitud; y, donde el navegador lo admite (`animation-timeline: scroll()`), una barra fina indica el avance. El escalonado entre líneas usa `--line`.
+
+El HTML contiene todo el texto desde la respuesta inicial y las cifras finales. Sin JavaScript el contenido sigue en orden, tras la apertura negra. Con `prefers-reduced-motion: reduce` se muestra todo sin transiciones, sin luz, sin barra y sin contadores. Si el script falla, se muestra todo. Las transiciones permanecen declaradas al revelar, para que la animación no se corte. La apertura vacía puede no resultar obvia para todas las personas; se puede quitar eliminando el `div.opening` del generador y su estilo.
 
 ## Pruebas
 
