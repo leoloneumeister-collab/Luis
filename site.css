@@ -1,0 +1,17 @@
+:root{--page:#000;--paper:#F5F3ED;--ink:#000;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:500 clamp(1.125rem,.92rem + 1.05vw,1.875rem)/1.86 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere;hyphens:manual}
+.screen,footer{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(2rem,6vh,5rem) max(1.25rem,5vw);gap:1em}
+h1,h2,h3,p{margin:0;width:100%;font-weight:500;max-width:48ch;text-wrap:pretty}
+h1,h2,h3,.lead{max-width:24ch;line-height:1.65;letter-spacing:-.032em;text-wrap:balance;font-size:clamp(1.55rem,1rem + 3vw,4.5rem)}
+h1{font-size:clamp(2rem,1rem + 5vw,6.5rem)}
+.brand{font-size:clamp(3rem,14vw,12rem);letter-spacing:-.065em;line-height:1.5}
+h3{font-size:clamp(1.35rem,1rem + 2vw,3rem)}
+span{background:var(--paper);padding:.025em .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:.065em;text-underline-offset:.13em;scroll-margin-block:20vh}
+a:hover{text-decoration-thickness:.13em}
+a:focus-visible{outline:.12em solid #ffb000;outline-offset:.1em;background:#000;color:#fff}
+footer{font-size:clamp(1.05rem,.9rem + .8vw,1.55rem);gap:1.4em}footer h2{font-size:1.35em}nav{max-width:100%;display:grid;gap:.5em;justify-items:center}
+::selection{background:#1748ac;color:white}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none;animation:none}}
+@media(forced-colors:active){a:focus-visible{outline:3px solid Highlight}}
