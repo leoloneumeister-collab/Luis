@@ -7,20 +7,20 @@ const urls=sitemap('loc').toArray().map(n=>sitemap(n).text());
 assert(read('robots.txt').includes('Sitemap: '+root+'/sitemap.xml'));assert(read('robots.txt').includes('Allow: /'));
 for(const f of fs.readdirSync('dist').filter(f=>f.endsWith('.html'))){
  const $=load(read(f)),url=root+'/'+(f==='index.html'?'':f.slice(0,-5)),md=f.replace('.html','.md');
- pages.set(url,$);assert.equal($('html').attr('lang'),'es');assert.equal($('main h1').length,1);assert.equal($('script:not([type="application/ld+json"])').length,0);
+ pages.set(url,$);assert.equal($('html').attr('lang'),'es');assert.equal($('main h1').length,1);assert.equal($('script[type="application/ld+json"]').length,1);assert.equal($('script').length,3);assert.equal($('.skip-link').attr('href'),'#main-content');assert.equal($('#main-content').length,1);assert.equal($('.opening').length,f==='index.html'?1:0);assert($('.screen[data-motion]').length>0);
  assert.equal($('link[rel=canonical]').attr('href'),url);assert.equal($('link[type="text/markdown"]').attr('href'),root+'/'+md);
  const title=$('title').text(),desc=$('meta[name=description]').attr('content');assert(title&&desc);titles.add(title);descs.add(desc);
  for(const [key,value] of Object.entries({title,description:desc,url}))assert.equal($(`meta[property="og:${key}"]`).attr('content'),value);
- const graph=JSON.parse($('script').text());assert.deepEqual(graph['@graph'].map(o=>o['@type']),['Organization','WebSite','WebPage']);assert.equal(graph['@graph'][2].url,url);
+ const graph=JSON.parse($('script[type="application/ld+json"]').text());assert.deepEqual(graph['@graph'].map(o=>o['@type']),['Organization','WebSite','WebPage']);assert.equal(graph['@graph'][2].url,url);
  assert(read('_headers').includes('/'+md+'\n  Content-Type: text/markdown; charset=utf-8\n  Link: <'+url+'>; rel="canonical"'));assert(read('llms.txt').includes('('+root+'/'+md+')'));
  const raw=read(md);assert(raw.includes('canonical: '+url+'\nlang: es'));const m=load(marked.parse(raw.replace(/^---\n[\s\S]*?\n---\n/,''),{gfm:false}));
  const blocks=q=>q('h1,h2,h3,p').toArray().map(n=>[n.name,q(n).text()]);
- const links=q=>q('a').toArray().map(n=>[q(n).text(),new URL(q(n).attr('href'),url).href]);
+ const links=q=>q('a').not('.skip-link').toArray().map(n=>[q(n).text(),new URL(q(n).attr('href'),url).href]);
  assert.deepEqual(blocks($),blocks(m),f);assert.deepEqual(links($),links(m),md);for(const n of m('a').toArray())new URL(m(n).attr('href'));
  let previous=0;for(const [t] of blocks($))if(t!=='p'){assert(+t[1]<=previous+1);previous=+t[1]}
 }
 assert.deepEqual([...pages.keys()].sort(),urls.sort());assert.equal(titles.size,pages.size);assert.equal(descs.size,pages.size);
-for(const [url,$] of pages)for(const n of $('a').toArray()){
+for(const [url,$] of pages)for(const n of $('a').not('.skip-link').toArray()){
  const u=new URL($(n).attr('href'),url);if(u.origin!==root)continue;
  const target=pages.get(root+u.pathname);assert(target,u.href);if(u.hash)assert.equal(target(u.hash).length,1,u.href);count++;
 }
