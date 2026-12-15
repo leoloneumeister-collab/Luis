@@ -11,7 +11,7 @@ node build.mjs
 node serve.mjs
 ```
 
-Abre http://127.0.0.1:4321/ . Detén el servidor con Ctrl+C. Al editar, recompila y recarga. `inventario.json` es la fuente: `text` contiene los textos, `blocks` identifica encabezados y botones y `links` los destinos. Si cambias un título o etiqueta actualiza también su referencia en blocks o links. `content-overrides.json` conserva ajustes editoriales explícitos: `homeMemberCount` fija la cifra de miembros, y `homeWorkingGroupCount` junto con `homeWorkingGroupLabel` fijan el total y la etiqueta de los grupos de trabajo en portada. Para capturas repetidas se toma la primera vista ES por URL. `dist.inventory.json` registra las diez rutas originales, títulos, idioma original y corregido, texto, enlaces, controles omitidos y destino; es de auditoría, no publicar.
+Abre http://127.0.0.1:4321/ . Detén el servidor con Ctrl+C. Al editar, recompila y recarga. `inventario.json` es la fuente: `text` contiene los textos, `blocks` identifica encabezados y botones y `links` los destinos. Si cambias un título o etiqueta actualiza también su referencia en blocks o links. `content-overrides.json` conserva ajustes editoriales explícitos: `homeMemberCount` fija la cifra de miembros, `homeWorkingGroupCount` junto con `homeWorkingGroupLabel` fijan el total y la etiqueta de los grupos de trabajo, y `homeActiveInitiativesCount` fija la cifra de iniciativas activas en portada. Para capturas repetidas se toma la primera vista ES por URL. `dist.inventory.json` registra las diez rutas originales, títulos, idioma original y corregido, texto, enlaces, controles omitidos y destino; es de auditoría, no publicar.
 
 ## Animaciones de desplazamiento
 
